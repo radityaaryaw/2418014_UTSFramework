@@ -63,13 +63,11 @@
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
 
 <script>
-    // Gunakan noconflict safe approach
     (function($) {
         $(document).ready(function() {
             $('#summernote').summernote({
                 height: 300,
                 placeholder: 'Tulis konten berita di sini...',
-                // Jika masih tidak muncul, coba hapus dulu bagian callbacks untuk testing
                 callbacks: {
                     onImageUpload: function(files) {
                         uploadImage(files[0]);

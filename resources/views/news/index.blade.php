@@ -72,7 +72,6 @@
                         cancelButtonText: "Batal"
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            // Mengambil form berdasarkan ID unik dan mengirimnya
                             document.getElementById(`delete-form-${newsId}`).submit();
                         }
                     });

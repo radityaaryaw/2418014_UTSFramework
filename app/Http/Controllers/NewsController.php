@@ -21,26 +21,25 @@ class NewsController extends Controller
     }
 
     public function store(Request $request) {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required',
-            'image' => 'nullable|string',
-            'category_id' => 'required|exists:categories,id'
-        ]);
+    $request->validate([
+        'title' => 'required|string|max:255',
+        'content' => 'required',
+        'category_id' => 'required|exists:categories,id'
+    ]);
 
-        $imgPath = $this->ekstrakGambar($request->content);
+    $imagePath = $this->ekstrakGambar($request->content);
 
-        News::create([
-            'title' => $request->title,
-            'slug' => Str::slug($request->title),
-            'content' => $request->content,
-            'image' => $imgPath,
-            'user_id' => Auth::id(),  //SEMENTARA KARENA AUTH BELUM ADA
-            'category_id' => $request->category_id
-        ]);
+    News::create([
+        'title' => $request->title,
+        'slug' => Str::slug($request->title),
+        'content' => $request->content,
+        'image' => $imagePath,
+        'user_id' => Auth::id(),
+        'category_id' => $request->category_id
+    ]);
 
-        return redirect()->route('news.index')->with('success', 'Berita berhasil ditambahkan');
-    }
+    return redirect()->route('news.index')->with('success', 'Berita berhasil ditambahkan');
+}
 
     public function uploadImage(Request $request)
     {
